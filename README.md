@@ -89,7 +89,8 @@ Laravel Routes and Controllers
 Before installing the application, ensure that the following
 tools are installed:
 
-- PHP compatible with Laravel 13 (PHP 8.3 or newer)
+- PHP 8.3 or newer, subject to the requirements in composer.json
+  (PHP 8.5.14 was used and verified during development)
 - Composer 2
 - MySQL
 - Node.js compatible with Vite 8
@@ -356,7 +357,7 @@ Week 1 — Project Bootstrap
 - [x] Create Week 1 feature branch
 - [x] Configure sanitized environment template
 - [x] Document installation and verification procedures
-- [ ] Create pull request template
+- [x] Create pull request template
 - [ ] Merge Week 1 feature branch into develop
 
 ## Author
