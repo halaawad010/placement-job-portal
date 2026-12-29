@@ -1,58 +1,368 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Job & Application Tracker Portal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack web application developed as part of the
+Placement.pk Full-Stack Web Development Internship — Cohort 2027.
 
-## About Laravel
+## Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The Job & Application Tracker Portal is designed to help job
+seekers organize job opportunities, track submitted applications,
+monitor application statuses, and manage their job search
+through a centralized platform.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project is being developed incrementally throughout
+the six-week internship.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Current Features
 
-## Learning Laravel
+- User registration and authentication
+- Secure login and logout
+- Password reset functionality
+- Email verification functionality
+- Authenticated user dashboard
+- User profile management
+- Password management
+- Account deletion
+- Responsive frontend components
+- MySQL database integration
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Planned Features
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Job opportunity management
+- Job application tracking
+- Application status management
+- Company information management
+- Interview scheduling
+- Application search and filtering
+- Dashboard analytics
+- Application notes and reminders
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Technology Stack
 
-## Agentic Development
+The following versions were used and verified in the
+local development environment.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Technology | Version |
+|---|---|
+| PHP | 8.5.14 |
+| Laravel | 13.49.0 |
+| Composer | 2.11.3 |
+| MySQL | 9.4.0 |
+| Node.js | 22.23.1 |
+| npm | 10.9.8 |
+| Laravel Breeze | 2.4.3 |
+| Vue.js | 3.5.48 |
+| Inertia.js (Laravel) | 2.0.28 |
+| Inertia.js (Vue) | 2.3.29 |
+| Tailwind CSS | 3.4.19 |
+| Vite | 8.4.6 |
+| Git | 2.50.1 |
 
-```bash
-composer require laravel/boost --dev
+## Application Architecture
 
-php artisan boost:install
+The application uses Laravel as the backend framework,
+Vue.js for frontend components, Inertia.js to connect
+the frontend and backend, Tailwind CSS for styling,
+and MySQL for persistent data storage.
+
+```text
+User / Browser
+       |
+       v
+Vue.js + Tailwind CSS
+       |
+       v
+    Inertia.js
+       |
+       v
+Laravel Routes and Controllers
+       |
+       v
+ Laravel Models / Eloquent ORM
+       |
+       v
+   MySQL Database
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Prerequisites
 
-## Contributing
+Before installing the application, ensure that the following
+tools are installed:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP compatible with Laravel 13 (PHP 8.3 or newer)
+- Composer 2
+- MySQL
+- Node.js compatible with Vite 8
+  (Node.js 22.12 or newer within the supported 22.x release)
+- npm
+- Git
+- PHP extensions required by Laravel, including PDO MySQL
+  and PDO SQLite for automated testing
 
-## Code of Conduct
+Laravel Herd was used for the local PHP and Composer
+development environment on macOS.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Local Installation
 
-## Security Vulnerabilities
+### 1. Clone the repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/halaawad010/placement-job-portal.git
+cd placement-job-portal
+git switch develop
+```
 
-## License
+### 2. Install PHP dependencies
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install
+```
+
+### 3. Create the environment configuration
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+### 4. Configure MySQL
+
+Ensure that your MySQL server is running.
+
+Connect using a MySQL administrator account:
+
+```bash
+mysql -h 127.0.0.1 -P 3306 -u root -p
+```
+
+Create a dedicated development database and database user:
+
+```sql
+CREATE DATABASE placement_job_portal
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+CREATE USER 'placement_dev'@'localhost'
+IDENTIFIED BY 'YOUR_SECURE_PASSWORD';
+
+GRANT ALL PRIVILEGES ON placement_job_portal.*
+TO 'placement_dev'@'localhost';
+
+EXIT;
+```
+
+Replace YOUR_SECURE_PASSWORD with a strong, unique
+local development password before executing the SQL.
+
+If the database and user already exist, reuse them
+instead of recreating them.
+
+### 5. Update the environment file
+
+Open `.env` and configure the database connection:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=placement_job_portal
+DB_USERNAME=placement_dev
+DB_PASSWORD="YOUR_SECURE_PASSWORD"
+```
+
+Use the password configured for your local MySQL user.
+
+Never commit the actual `.env` file or database credentials.
+
+### 6. Run database migrations
+
+```bash
+php artisan config:clear
+php artisan migrate
+```
+
+### 7. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 8. Build frontend assets
+
+```bash
+npm run build
+```
+
+### 9. Start the application
+
+```bash
+php artisan serve
+```
+
+Open the application in your browser at:
+
+http://127.0.0.1:8000
+
+Register a test account using synthetic data to verify
+that authentication and dashboard access work correctly.
+
+## Running Automated Tests
+
+Run the Laravel test suite:
+
+```bash
+php artisan test
+```
+
+The automated tests use an isolated SQLite in-memory
+database, preventing changes to the MySQL development
+database.
+
+### Verified Test Results
+
+| Verification | Result |
+|---|---|
+| Composer dependency installation | Passed |
+| npm dependency installation | Passed |
+| Frontend production build | Passed |
+| MySQL database migrations | Passed |
+| Manual user registration | Passed |
+| Manual login and logout | Passed |
+| Dashboard access | Passed |
+| Automated tests | 25 passed |
+| Assertions | 61 |
+| Failed tests | 0 |
+| npm audit at installation | 0 vulnerabilities reported |
+
+## Project Structure
+
+```text
+placement-job-portal/
+├── app/                 # Backend application logic
+├── bootstrap/           # Application initialization
+├── config/              # Application configuration
+├── database/            # Migrations, factories and seeders
+├── public/              # Public application entry point
+├── resources/
+│   ├── css/             # Application styling
+│   ├── js/
+│   │   ├── Components/  # Reusable Vue components
+│   │   ├── Layouts/     # Application layouts
+│   │   └── Pages/       # Vue application pages
+│   └── views/           # Blade templates
+├── routes/              # Application routes
+├── storage/             # Application-generated files
+├── tests/               # Automated tests
+├── .env.example         # Sanitized environment template
+├── composer.json        # PHP dependency configuration
+├── composer.lock        # Locked PHP dependencies
+├── package.json         # Frontend dependency configuration
+├── package-lock.json    # Locked frontend dependencies
+└── README.md            # Project documentation
+```
+
+## Git Branching Strategy
+
+| Branch | Purpose |
+|---|---|
+| main | Stable application baseline |
+| develop | Integration of development changes |
+| feat/w1-project-bootstrap | Week 1 configuration and documentation |
+
+Feature changes are developed on separate branches
+and integrated into develop through pull requests.
+
+Commit messages follow a conventional commit style.
+
+Examples:
+
+```text
+chore: initialize Laravel project with Breeze and Vue
+chore: configure sanitized MySQL environment template
+docs: add project setup and verification instructions
+```
+
+## Security Practices
+
+- Real environment credentials are excluded from Git.
+- The environment template contains no real passwords
+  or application keys.
+- A dedicated MySQL user is used for the application.
+- Laravel provides password hashing and CSRF protection.
+- Generated dependencies are excluded from version control.
+- Dependency lock files are committed for reproducibility.
+- Automated tests use an isolated testing database.
+- Only synthetic data is used during development and testing.
+- Debug mode is intended for local development only.
+
+The following files and directories are excluded from Git:
+
+```text
+.env
+vendor/
+node_modules/
+public/build/
+```
+
+## Troubleshooting
+
+### Insufficient Disk Space
+
+During the initial setup, npm dependency installation
+failed with an ENOSPC error because the local development
+machine had insufficient available disk space.
+
+The issue was resolved by:
+
+1. Inspecting available storage using df and du.
+2. Removing unnecessary application cache files.
+3. Removing the incomplete node_modules directory.
+4. Verifying the npm cache.
+5. Reinstalling frontend dependencies.
+6. Successfully rebuilding the production assets.
+
+### MySQL Connection
+
+The initial MySQL client was associated with an Anaconda
+installation rather than the active Homebrew MySQL server.
+
+The issue was resolved by correcting the shell PATH,
+using a TCP connection through 127.0.0.1, and configuring
+a dedicated application database and user.
+
+### Verification
+
+After resolving these issues, Composer installation,
+npm installation, the production build, database migrations,
+manual authentication checks, and all 25 automated tests
+completed successfully.
+
+## Development Status
+
+Week 1 — Project Bootstrap
+
+- [x] Configure local development environment
+- [x] Initialize Laravel project
+- [x] Install Breeze authentication scaffolding
+- [x] Configure Vue.js, Inertia.js and Tailwind CSS
+- [x] Configure MySQL database
+- [x] Run database migrations
+- [x] Verify dependency installation
+- [x] Verify production build
+- [x] Test authentication functionality
+- [x] Run automated tests
+- [x] Initialize Git repository
+- [x] Create main and develop branches
+- [x] Create Week 1 feature branch
+- [x] Configure sanitized environment template
+- [x] Document installation and verification procedures
+- [ ] Create pull request template
+- [ ] Merge Week 1 feature branch into develop
+
+## Author
+
+Hala Awad
+
+Full-Stack Web Developer Intern
+
+Placement.pk — Cohort 2027
